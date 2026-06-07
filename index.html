@@ -1,0 +1,1000 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Therese Maryculate A. Tadle — Portfolio</title>
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,600;1,300;1,400&family=Josefin+Sans:wght@100;300;400;700&display=swap" rel="stylesheet"/>
+  <style>
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+    :root {
+      --black: #0a0a0a;
+      --off-black: #111111;
+      --card-bg: #ffffff;
+      --white: #f5f5f5;
+      --red: #c0392b;
+      --red-bright: #e74c3c;
+      --red-dim: #7b1a12;
+      --font-display: 'Cormorant Garamond', serif;
+      --font-body: 'Josefin Sans', sans-serif;
+    }
+
+    html { scroll-behavior: smooth; }
+
+    body {
+      background-color: var(--black);
+      color: var(--white);
+      font-family: var(--font-body);
+      font-weight: 300;
+      letter-spacing: 0.04em;
+      cursor: auto;
+      overflow-x: hidden;
+    }
+
+    /* ── NOISE OVERLAY ── */
+    body::before {
+      content: '';
+      position: fixed;
+      inset: 0;
+      pointer-events: none;
+      z-index: 0;
+      background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 200 200' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)' opacity='0.04'/%3E%3C/svg%3E");
+      background-size: 200px 200px;
+      opacity: 0.25;
+    }
+
+    /* ── SCROLLBAR ── */
+    ::-webkit-scrollbar { width: 4px; }
+    ::-webkit-scrollbar-track { background: var(--black); }
+    ::-webkit-scrollbar-thumb { background: var(--red); border-radius: 2px; }
+
+    /* ── HEADER / NAV ── */
+    header {
+      position: sticky;
+      top: 0;
+      z-index: 100;
+      background: rgba(10,10,10,0.92);
+      backdrop-filter: blur(12px);
+      border-bottom: 1px solid rgba(192,57,43,0.3);
+    }
+
+    nav {
+      max-width: 1100px;
+      margin: 0 auto;
+      padding: 0 2rem;
+      height: 64px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 3rem;
+    }
+
+    nav a {
+      color: var(--white);
+      text-decoration: none;
+      font-family: var(--font-body);
+      font-weight: 400;
+      font-size: 0.72rem;
+      letter-spacing: 0.2em;
+      text-transform: uppercase;
+      position: relative;
+      padding-bottom: 4px;
+      transition: color 0.3s ease;
+    }
+
+    nav a::after {
+      content: '';
+      position: absolute;
+      bottom: 0; left: 0;
+      width: 0; height: 1px;
+      background: var(--red);
+      transition: width 0.3s ease;
+    }
+
+    nav a:hover { color: var(--red); }
+    nav a:hover::after { width: 100%; }
+
+    /* ── SECTION WRAPPERS ── */
+    section {
+      position: relative;
+      z-index: 1;
+    }
+
+    .container {
+      max-width: 1100px;
+      margin: 0 auto;
+      padding: 0 2.5rem;
+    }
+
+    /* ── SECTION LABEL ── */
+    .section-label {
+      font-family: var(--font-body);
+      font-size: 0.65rem;
+      font-weight: 700;
+      letter-spacing: 0.35em;
+      text-transform: uppercase;
+      color: var(--red);
+      margin-bottom: 0.75rem;
+    }
+
+    .section-title {
+      font-family: var(--font-display);
+      font-size: clamp(2.2rem, 5vw, 3.8rem);
+      font-weight: 300;
+      line-height: 1.1;
+      color: var(--white);
+      margin-bottom: 1.5rem;
+    }
+
+    .divider {
+      width: 48px;
+      height: 2px;
+      background: var(--red);
+      margin-bottom: 2.5rem;
+    }
+
+    /* ── HERO ── */
+    #home {
+      min-height: 100vh;
+      display: flex;
+      align-items: center;
+      padding: 6rem 0 4rem;
+      background:
+        radial-gradient(ellipse 60% 50% at 70% 50%, rgba(192,57,43,0.06) 0%, transparent 70%),
+        radial-gradient(ellipse 40% 60% at 10% 80%, rgba(192,57,43,0.04) 0%, transparent 60%);
+    }
+
+    .hero-inner {
+      display: grid;
+      grid-template-columns: 1fr auto;
+      align-items: center;
+      gap: 5rem;
+    }
+
+    .hero-text .greeting {
+      font-family: var(--font-body);
+      font-size: 0.7rem;
+      font-weight: 700;
+      letter-spacing: 0.4em;
+      text-transform: uppercase;
+      color: var(--red);
+      margin-bottom: 1.2rem;
+    }
+
+    .hero-text h1 {
+      font-family: var(--font-display);
+      font-size: clamp(2.8rem, 6vw, 5.5rem);
+      font-weight: 300;
+      line-height: 1.05;
+      color: var(--white);
+      margin-bottom: 0.4rem;
+    }
+
+    .hero-text h1 em {
+      font-style: italic;
+      color: rgba(245,245,245,0.55);
+    }
+
+    .hero-text .role {
+      font-family: var(--font-body);
+      font-size: 0.75rem;
+      font-weight: 400;
+      letter-spacing: 0.3em;
+      text-transform: uppercase;
+      color: rgba(245,245,245,0.5);
+      margin-bottom: 2.5rem;
+      display: flex;
+      align-items: center;
+      gap: 1rem;
+    }
+
+    .hero-text .role::before {
+      content: '';
+      display: inline-block;
+      width: 30px;
+      height: 1px;
+      background: var(--red);
+    }
+
+    .hero-text p {
+      font-size: 0.9rem;
+      line-height: 1.9;
+      color: rgba(245,245,245,0.6);
+      max-width: 480px;
+      margin-bottom: 2.5rem;
+    }
+
+    .hero-cta {
+      display: inline-block;
+      padding: 0.85rem 2.2rem;
+      border: 1px solid var(--red);
+      color: var(--white);
+      text-decoration: none;
+      font-family: var(--font-body);
+      font-size: 0.7rem;
+      font-weight: 700;
+      letter-spacing: 0.25em;
+      text-transform: uppercase;
+      transition: background 0.3s ease, color 0.3s ease;
+    }
+
+    .hero-cta:hover {
+      background: var(--red);
+      color: var(--white);
+    }
+
+    /* Profile Image */
+    .hero-image-wrap {
+      flex-shrink: 0;
+      position: relative;
+    }
+
+    .hero-image-frame {
+      width: 280px;
+      height: 340px;
+      position: relative;
+    }
+
+    .hero-image-frame::before {
+      content: '';
+      position: absolute;
+      top: 14px; left: 14px;
+      right: -14px; bottom: -14px;
+      border: 2px solid var(--red);
+      z-index: 0;
+    }
+
+    .hero-image-frame::after {
+      content: '';
+      position: absolute;
+      inset: 0;
+      background: linear-gradient(160deg, transparent 50%, rgba(192,57,43,0.18) 100%);
+      z-index: 2;
+      pointer-events: none;
+    }
+
+    .hero-image-frame img {
+      position: relative;
+      z-index: 1;
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      display: block;
+      filter: grayscale(20%) contrast(1.05);
+    }
+
+    /* Image fallback */
+    .img-placeholder {
+      position: relative;
+      z-index: 1;
+      width: 100%;
+      height: 100%;
+      background: #1a1a1a;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      gap: 0.75rem;
+      border: 1px solid rgba(192,57,43,0.3);
+    }
+
+    .img-placeholder svg {
+      width: 56px;
+      height: 56px;
+      opacity: 0.25;
+      fill: var(--white);
+    }
+
+    .img-placeholder span {
+      font-size: 0.65rem;
+      letter-spacing: 0.2em;
+      color: rgba(245,245,245,0.3);
+      text-transform: uppercase;
+    }
+
+    .corner-deco {
+      position: absolute;
+      bottom: -28px;
+      right: -28px;
+      width: 70px;
+      height: 70px;
+      border: 1px solid rgba(192,57,43,0.25);
+      z-index: -1;
+    }
+
+    /* ── ABOUT ── */
+    #about {
+      padding: 7rem 0;
+      background:
+        linear-gradient(180deg, var(--black) 0%, #0e0e0e 50%, var(--black) 100%);
+      border-top: 1px solid rgba(255,255,255,0.04);
+    }
+
+    .about-center {
+      display: flex;
+      justify-content: center;
+    }
+
+    .about-box {
+      border: 1px solid rgba(192,57,43,0.45);
+      background: rgba(255,255,255,0.03);
+      padding: 3.5rem 3.5rem 3rem;
+      max-width: 960px;
+      width: 100%;
+      position: relative;
+    }
+
+    .about-box::before {
+      content: '';
+      position: absolute;
+      top: -1px; left: 2.5rem;
+      width: 60px; height: 2px;
+      background: var(--red);
+    }
+
+    .about-box::after {
+      content: '';
+      position: absolute;
+      bottom: -1px; right: 2.5rem;
+      width: 60px; height: 2px;
+      background: var(--red);
+    }
+
+    .about-header {
+      text-align: center;
+      margin-bottom: 2.5rem;
+    }
+
+    .about-header .divider {
+      margin: 0 auto 0;
+    }
+
+    .about-bio p {
+      font-size: 0.88rem;
+      line-height: 2;
+      color: rgba(245,245,245,0.65);
+      margin-bottom: 1.2rem;
+      text-align: left;
+    }
+
+    .about-bio p strong {
+      color: var(--white);
+      font-weight: 400;
+    }
+
+    .about-bio p .accent {
+      color: var(--red-bright);
+      font-style: italic;
+    }
+
+    /* About section two-column layout */
+    .about-content {
+      display: grid;
+      grid-template-columns: 200px 1fr;
+      gap: 2.5rem;
+      align-items: start;
+    }
+
+    .about-photo-wrap {
+      position: relative;
+      flex-shrink: 0;
+    }
+
+    .about-photo-frame {
+      width: 200px;
+      height: 240px;
+      position: relative;
+      overflow: hidden;
+    }
+
+    .about-photo-frame::before {
+      content: '';
+      position: absolute;
+      top: 10px; left: 10px;
+      right: -10px; bottom: -10px;
+      border: 2px solid var(--red);
+      z-index: 0;
+    }
+
+    .about-photo-frame::after {
+      content: '';
+      position: absolute;
+      inset: 0;
+      background: linear-gradient(160deg, transparent 50%, rgba(192,57,43,0.18) 100%);
+      z-index: 2;
+      pointer-events: none;
+    }
+
+    .about-photo-frame img {
+      position: relative;
+      z-index: 1;
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      display: block;
+      filter: grayscale(20%) contrast(1.05);
+    }
+
+    .about-photo-frame .about-img-placeholder {
+      position: relative;
+      z-index: 1;
+      width: 100%;
+      height: 100%;
+      background: #1a1a1a;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      gap: 0.75rem;
+      border: 1px solid rgba(192,57,43,0.3);
+    }
+
+    .about-photo-frame .about-img-placeholder svg {
+      width: 40px;
+      height: 40px;
+      opacity: 0.25;
+      fill: var(--white);
+    }
+
+    .about-photo-frame .about-img-placeholder span {
+      font-size: 0.6rem;
+      letter-spacing: 0.2em;
+      color: rgba(245,245,245,0.3);
+      text-transform: uppercase;
+    }
+
+    @media (max-width: 640px) {
+      .about-content {
+        grid-template-columns: 1fr;
+      }
+      .about-photo-frame {
+        width: 160px;
+        height: 200px;
+        margin: 0 auto;
+      }
+    }
+
+    .about-details {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 1.4rem 3rem;
+      margin-top: 2.5rem;
+      padding-top: 2rem;
+      border-top: 1px solid rgba(255,255,255,0.06);
+    }
+
+    .detail-block {
+      border-left: 2px solid var(--red-dim);
+      padding-left: 1.2rem;
+    }
+
+    .detail-block h4 {
+      font-family: var(--font-body);
+      font-size: 0.62rem;
+      font-weight: 700;
+      letter-spacing: 0.25em;
+      text-transform: uppercase;
+      color: var(--red);
+      margin-bottom: 0.5rem;
+    }
+
+    .detail-block p {
+      font-size: 0.85rem;
+      line-height: 1.8;
+      color: rgba(245,245,245,0.6);
+    }
+
+    /* ── HOBBIES ── */
+    #hobbies {
+      padding: 7rem 0;
+      border-top: 1px solid rgba(255,255,255,0.04);
+    }
+
+    .hobbies-header {
+      text-align: center;
+      margin-bottom: 4rem;
+    }
+
+    .hobbies-header .divider { margin: 0 auto 2.5rem; }
+
+    .cards-grid {
+      display: flex;
+      flex-direction: column;
+      gap: 1.5rem;
+    }
+
+    .cards-row {
+      display: grid;
+      gap: 1.5rem;
+    }
+
+    .cards-row-top {
+      grid-template-columns: repeat(3, 1fr);
+    }
+
+    .cards-row-bottom {
+      grid-template-columns: repeat(2, 1fr);
+      max-width: calc(66.66% + 0.5rem);
+      margin: 0 auto;
+      width: 100%;
+    }
+
+    .hobby-card {
+      background: var(--card-bg);
+      color: #111;
+      border-radius: 4px;
+      overflow: hidden;
+      position: relative;
+      box-shadow: 0 4px 24px rgba(0,0,0,0.5);
+      transition: transform 0.3s ease, box-shadow 0.3s ease;
+    }
+
+    .hobby-card:hover {
+      transform: translateY(-6px);
+      box-shadow: 0 12px 36px rgba(192,57,43,0.25);
+    }
+
+    .hobby-card:hover .card-accent { width: 100%; }
+
+    .card-accent {
+      position: absolute;
+      top: 0; left: 0;
+      height: 3px;
+      width: 0;
+      background: var(--red);
+      transition: width 0.4s ease;
+    }
+
+    .card-img {
+      width: 100%;
+      height: 160px;
+      object-fit: cover;
+      display: block;
+      filter: grayscale(30%);
+    }
+
+    .card-img-placeholder {
+      width: 100%;
+      height: 160px;
+      background: #1c1c1c;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .card-img-placeholder svg {
+      width: 40px;
+      height: 40px;
+      fill: rgba(255,255,255,0.12);
+    }
+
+    .card-body {
+      padding: 1.2rem 1.3rem 1.5rem;
+    }
+
+    .card-body h3 {
+      font-family: var(--font-display);
+      font-size: 1.3rem;
+      font-weight: 600;
+      color: #111;
+      margin-bottom: 0.5rem;
+      letter-spacing: 0.02em;
+    }
+
+    .card-body p {
+      font-family: var(--font-body);
+      font-size: 0.75rem;
+      font-weight: 300;
+      line-height: 1.7;
+      color: #555;
+      letter-spacing: 0.03em;
+    }
+
+    .card-tag {
+      display: inline-block;
+      margin-top: 0.8rem;
+      padding: 0.25rem 0.7rem;
+      background: #f0f0f0;
+      border-left: 2px solid var(--red);
+      font-size: 0.58rem;
+      font-weight: 700;
+      letter-spacing: 0.2em;
+      text-transform: uppercase;
+      color: #444;
+    }
+
+    /* ── FOOTER / CONTACT ── */
+    #contact {
+      padding: 6rem 0 4rem;
+      border-top: 1px solid rgba(192,57,43,0.25);
+      background: #080808;
+      text-align: center;
+    }
+
+    .contact-intro {
+      font-size: 0.82rem;
+      color: rgba(245,245,245,0.45);
+      letter-spacing: 0.06em;
+      margin-bottom: 3rem;
+      max-width: 420px;
+      margin-left: auto;
+      margin-right: auto;
+      line-height: 1.9;
+    }
+
+    .contact-links {
+      display: flex;
+      justify-content: center;
+      gap: 2rem;
+      flex-wrap: wrap;
+      margin-bottom: 2.5rem;
+    }
+
+    .contact-link {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 0.5rem;
+      text-decoration: none;
+      color: rgba(245,245,245,0.5);
+      transition: color 0.3s;
+    }
+
+    .contact-link:hover { color: var(--red); }
+
+    .contact-link svg {
+      width: 22px;
+      height: 22px;
+      fill: currentColor;
+    }
+
+    .contact-link span {
+      font-size: 0.6rem;
+      font-weight: 700;
+      letter-spacing: 0.22em;
+      text-transform: uppercase;
+    }
+
+    .btn-contact {
+      display: inline-block;
+      margin-top: 1rem;
+      padding: 1rem 2.8rem;
+      background: var(--red);
+      color: var(--white);
+      text-decoration: none;
+      font-family: var(--font-body);
+      font-size: 0.72rem;
+      font-weight: 700;
+      letter-spacing: 0.25em;
+      text-transform: uppercase;
+      border: 1px solid var(--red);
+      transition: background 0.3s ease, color 0.3s ease;
+    }
+
+    .btn-contact:hover {
+      background: transparent;
+      color: var(--red);
+    }
+
+    .footer-bottom {
+      margin-top: 4rem;
+      padding-top: 1.5rem;
+      border-top: 1px solid rgba(255,255,255,0.05);
+      font-size: 0.62rem;
+      letter-spacing: 0.2em;
+      text-transform: uppercase;
+      color: rgba(245,245,245,0.2);
+    }
+
+    .footer-bottom em { color: var(--red-dim); font-style: normal; }
+
+    /* ── DECORATIVE STARS ── */
+    .star-deco {
+      position: absolute;
+      width: 3px;
+      height: 3px;
+      background: var(--white);
+      border-radius: 50%;
+      opacity: 0.15;
+    }
+
+    /* ── RESPONSIVE ── */
+    @media (max-width: 768px) {
+      nav { gap: 1.5rem; }
+      .hero-inner { grid-template-columns: 1fr; gap: 3rem; }
+      .hero-image-wrap { order: -1; }
+      .hero-image-frame { width: 220px; height: 270px; margin: 0 auto; }
+      .about-box { padding: 2rem 1.5rem; }
+      .about-details { grid-template-columns: 1fr; }
+      .cards-row-top { grid-template-columns: 1fr 1fr; }
+      .cards-row-bottom { grid-template-columns: 1fr 1fr; max-width: 100%; }
+    }
+
+    @media (max-width: 480px) {
+      nav { gap: 1rem; flex-wrap: wrap; padding: 0.5rem 1rem; height: auto; padding-top: 1rem; padding-bottom: 1rem; }
+      .cards-row-top, .cards-row-bottom { grid-template-columns: 1fr; max-width: 100%; }
+      .traits-grid { grid-template-columns: 1fr; }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- ════ HEADER ════ -->
+  <header>
+    <nav>
+      <a href="#home">Home</a>
+      <a href="#about">About</a>
+      <a href="#hobbies">Hobbies</a>
+      <a href="#contact">Contact</a>
+    </nav>
+  </header>
+
+  <!-- ════ HERO ════ -->
+  <section id="home">
+    <div class="container">
+      <div class="hero-inner">
+
+        <!-- Text -->
+        <div class="hero-text">
+          <p class="greeting">✦ Portfolio</p>
+          <h1>
+            Therese<br>
+            <em>Maryculate</em><br>
+            A. Tadle
+          </h1>
+          <p class="role">BSIT Student</p>
+          <p>
+            Dreamer. Creator. Explorer of stories, stars, and pixels —
+            crafting a digital world where imagination meets technology.
+          </p>
+          <a href="#about" class="hero-cta">Discover More</a>
+        </div>
+
+        <!-- Image -->
+        <div class="hero-image-wrap">
+          <div class="hero-image-frame">
+            <img
+              src="THERESE PROFILEEE.jpg"
+              alt="Therese Maryculate A. Tadle"
+              onerror="this.style.display='none'; this.nextElementSibling.style.display='flex';"
+            />
+            <div class="img-placeholder" style="display:none;">
+              <svg viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg">
+                <path d="M12 12c2.7 0 4.8-2.1 4.8-4.8S14.7 2.4 12 2.4 7.2 4.5 7.2 7.2 9.3 12 12 12zm0 2.4c-3.2 0-9.6 1.6-9.6 4.8v2.4h19.2v-2.4c0-3.2-6.4-4.8-9.6-4.8z"/>
+              </svg>
+              <span>Profile Photo</span>
+            </div>
+          </div>
+          <div class="corner-deco"></div>
+        </div>
+
+      </div>
+    </div>
+  </section>
+
+  <!-- ════ ABOUT ════ -->
+  <section id="about">
+    <div class="container">
+      <div class="about-center">
+        <div class="about-box">
+
+          <!-- Header -->
+          <div class="about-header">
+            <p class="section-label">✦ About Me</p>
+            <h2 class="section-title">A little about<br><em>who I am</em></h2>
+            <div class="divider"></div>
+          </div>
+
+          <!-- Bio -->
+          <div class="about-content">
+
+            <!-- Photo -->
+            <div class="about-photo-wrap">
+              <div class="about-photo-frame">
+                <img
+                  src="ABOUT ME.jpg"
+                  alt="Therese Maryculate A. Tadle"
+                  onerror="this.style.display='none'; this.nextElementSibling.style.display='flex';"
+                />
+                <div class="about-img-placeholder" style="display:none;">
+                  <svg viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg">
+                    <path d="M12 12c2.7 0 4.8-2.1 4.8-4.8S14.7 2.4 12 2.4 7.2 4.5 7.2 7.2 9.3 12 12 12zm0 2.4c-3.2 0-9.6 1.6-9.6 4.8v2.4h19.2v-2.4c0-3.2-6.4-4.8-9.6-4.8z"/>
+                  </svg>
+                  <span>Photo</span>
+                </div>
+              </div>
+            </div>
+
+            <!-- Text -->
+            <div class="about-bio">
+            <p>
+              Hello! I am <strong>Therese Maryculate A. Tadle</strong>, a 19-year-old 
+              Bachelor of Science in Information Technology (BSIT) student at Agusan Del Sur State 
+              University. I currently reside in P2, Bayugan 3, Rosario, Agusan del Sur.
+            </p>
+            <p>
+              I am a curious and creative individual who enjoys exploring different forms of learning 
+              and self-expression, whether through technology, art, or literature. I appreciate calm 
+              and peaceful environments, especially rainy days and quiet evenings, which often inspire 
+              my creativity and focus.
+            </p>
+            <p>
+              In my free time, I enjoy reading romance and fantasy novels, sketching characters, 
+              watching anime, and playing online games. I also have a strong interest in mythology, 
+              astronomy, and the beauty of the moon and stars, as these subjects inspire my 
+              imagination and curiosity about the world.
+            </p>
+            <p>
+             I am fond of animals, especially bunnies and cats, and I enjoy sweet foods such 
+             as ice cream, mangoes, and fries. Above all, I value creativity, imagination, and 
+             the joy that fictional stories and characters bring into everyday life.
+            </p>
+          </div><!-- end about-bio -->
+
+          </div><!-- end about-content -->
+
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ════ HOBBIES ════ -->
+  <section id="hobbies">
+    <div class="container">
+      <div class="hobbies-header">
+        <p class="section-label">✦ Hobbies & Interests</p>
+        <h2 class="section-title">Things I <em>love</em> to do</h2>
+        <div class="divider"></div>
+      </div>
+
+      <div class="cards-grid">
+        <div class="cards-row cards-row-top">
+
+        <!-- Card 1: Drawing -->
+        <div class="hobby-card">
+          <div class="card-accent"></div>
+          <img
+            class="card-img"
+            src="DRAWING.jpg"
+            alt="Drawing"
+            onerror="this.style.display='none'; this.nextElementSibling.style.display='flex';"
+          />
+          <div class="card-img-placeholder" style="display:none;">
+            <svg viewBox="0 0 24 24"><path d="M3 17.25V21h3.75L17.81 9.94l-3.75-3.75L3 17.25zM20.71 7.04a1 1 0 0 0 0-1.41l-2.34-2.34a1 1 0 0 0-1.41 0l-1.83 1.83 3.75 3.75 1.83-1.83z"/></svg>
+          </div>
+          <div class="card-body">
+            <h3>Drawing</h3>
+            <p>Sketching characters, landscapes, and the worlds that live only in imagination. Every line is a small act of creation.</p>
+            <span class="card-tag">Art</span>
+          </div>
+        </div>
+
+        <!-- Card 2: Photography -->
+        <div class="hobby-card">
+          <div class="card-accent"></div>
+          <img
+            class="card-img"
+            src="PHOTOGRAPHY.jpg"
+            alt="Photography"
+            onerror="this.style.display='none'; this.nextElementSibling.style.display='flex';"
+          />
+          <div class="card-img-placeholder" style="display:none;">
+            <svg viewBox="0 0 24 24"><path d="M12 15.2a3.2 3.2 0 1 0 0-6.4 3.2 3.2 0 0 0 0 6.4zM9 2 7.17 4H4a2 2 0 0 0-2 2v12a2 2 0 0 0 2 2h16a2 2 0 0 0 2-2V6a2 2 0 0 0-2-2h-3.17L15 2H9zm3 15a5 5 0 1 1 0-10 5 5 0 0 1 0 10z"/></svg>
+          </div>
+          <div class="card-body">
+            <h3>Photography</h3>
+            <p>Capturing quiet moments, moody skies, and the beauty hidden in ordinary things.</p>
+            <span class="card-tag">Visual</span>
+          </div>
+        </div>
+
+        <!-- Card 3: Editing -->
+        <div class="hobby-card">
+          <div class="card-accent"></div>
+          <img
+            class="card-img"
+            src="EDITING.jpg"
+            alt="Editing"
+            onerror="this.style.display='none'; this.nextElementSibling.style.display='flex';"
+          />
+          <div class="card-img-placeholder" style="display:none;">
+            <svg viewBox="0 0 24 24"><path d="M19 3H5a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2V5a2 2 0 0 0-2-2zm-7 3a1 1 0 1 1 0 2 1 1 0 0 1 0-2zm0 12l-4-4 1.41-1.41L12 15.17l6.59-6.58L20 10l-8 8z"/></svg>
+          </div>
+          <div class="card-body">
+            <h3>Editing</h3>
+            <p>Crafting aesthetic edits — from photo retouching to video clips — telling stories through visual artistry.</p>
+            <span class="card-tag">Creative</span>
+          </div>
+        </div>
+
+        </div><!-- end cards-row-top -->
+        <div class="cards-row cards-row-bottom">
+
+        <!-- Card 4: Gaming -->
+        <div class="hobby-card">
+          <div class="card-accent"></div>
+          <img
+            class="card-img"
+            src="GAMING.jpg"
+            alt="Gaming"
+            onerror="this.style.display='none'; this.nextElementSibling.style.display='flex';"
+          />
+          <div class="card-img-placeholder" style="display:none;">
+            <svg viewBox="0 0 24 24"><path d="M15 7.5V2H9v5.5l3 3 3-3zM7.5 9H2v6h5.5l3-3-3-3zM9 16.5V22h6v-5.5l-3-3-3 3zM16.5 9l-3 3 3 3H22V9h-5.5z"/></svg>
+          </div>
+          <div class="card-body">
+            <h3>Gaming</h3>
+            <p>Escaping into online worlds, questing through fantasy realms, and building friendships across servers.</p>
+            <span class="card-tag">Online</span>
+          </div>
+        </div>
+
+        <!-- Card 5: Anime & Fantasy -->
+        <div class="hobby-card">
+          <div class="card-accent"></div>
+          <img
+            class="card-img"
+            src="ANIME & FANTASY.jpg"
+            alt="Anime & Fantasy"
+            onerror="this.style.display='none'; this.nextElementSibling.style.display='flex';"
+          />
+          <div class="card-img-placeholder" style="display:none;">
+            <svg viewBox="0 0 24 24"><path d="M12 2a10 10 0 1 0 0 20A10 10 0 0 0 12 2zm-2 14.5v-9l6 4.5-6 4.5z"/></svg>
+          </div>
+          <div class="card-body">
+            <h3>Anime & Fantasy</h3>
+            <p>Living for the magic of animated worlds, mythological tales, and characters that feel more real than reality.</p>
+            <span class="card-tag">Fantasy</span>
+          </div>
+        </div>
+
+        </div><!-- end cards-row-bottom -->
+      </div><!-- end cards-grid -->
+    </div>
+  </section>
+
+  <!-- ════ FOOTER / CONTACT ════ -->
+  <footer id="contact">
+    <div class="container">
+      <p class="section-label" style="text-align:center; margin-bottom:0.6rem;">✦ Get In Touch</p>
+      <h2 class="section-title" style="text-align:center;">Say <em>Hello</em></h2>
+      <div class="divider" style="margin: 0 auto 1.5rem;"></div>
+
+      <p class="contact-intro">
+        Whether you'd like to collaborate, chat about anime, or just share a
+        love interest — I'd love to hear from you.
+      </p>
+
+      <div class="contact-links">
+
+        <!-- Gmail -->
+        <a href="theresetadle82@gmail.com" class="contact-link">
+          <svg viewBox="0 0 24 24"><path d="M20 4H4a2 2 0 0 0-2 2v12a2 2 0 0 0 2 2h16a2 2 0 0 0 2-2V6a2 2 0 0 0-2-2zm0 4-8 5-8-5V6l8 5 8-5v2z"/></svg>
+          <span>Gmail</span>
+        </a>
+
+        <!-- GitHub -->
+        <a href="https://github.com/theresemaryculatetadle" target="_blank" rel="noopener" class="contact-link">
+          <svg viewBox="0 0 24 24"><path d="M12 2A10 10 0 0 0 2 12c0 4.42 2.87 8.17 6.84 9.5.5.08.66-.23.66-.5v-1.69c-2.77.6-3.36-1.34-3.36-1.34-.46-1.16-1.11-1.47-1.11-1.47-.91-.62.07-.6.07-.6 1 .07 1.53 1.03 1.53 1.03.87 1.52 2.34 1.07 2.91.83.09-.65.35-1.09.63-1.34-2.22-.25-4.55-1.11-4.55-4.92 0-1.11.38-2 1.03-2.71-.1-.25-.45-1.29.1-2.64 0 0 .84-.27 2.75 1.02.79-.22 1.65-.33 2.5-.33.85 0 1.71.11 2.5.33 1.91-1.29 2.75-1.02 2.75-1.02.55 1.35.2 2.39.1 2.64.65.71 1.03 1.6 1.03 2.71 0 3.82-2.34 4.66-4.57 4.91.36.31.69.92.69 1.85V21c0 .27.16.59.67.5C19.14 20.16 22 16.42 22 12A10 10 0 0 0 12 2z"/></svg>
+          <span>GitHub</span>
+        </a>
+
+        <!-- Facebook -->
+        <a href="https://www.facebook.com/theresetadle197" target="_blank" rel="noopener" class="contact-link">
+          <svg viewBox="0 0 24 24"><path d="M22 12a10 10 0 1 0-11.56 9.88v-6.99H8.08V12h2.36v-2.05c0-2.33 1.39-3.62 3.51-3.62 1.02 0 2.08.18 2.08.18v2.29h-1.17c-1.15 0-1.51.72-1.51 1.45V12h2.57l-.41 2.89h-2.16v6.99A10 10 0 0 0 22 12z"/></svg>
+          <span>Facebook</span>
+        </a>
+
+      </div>
+
+      <a href="theresemaryculatetadle@email.com" class="btn-contact">Contact Me</a>
+
+      <div class="footer-bottom">
+        <p>© 2026   T. M. A. T.   Portfolio</p>
+      </div>
+    </div>
+  </footer>
+
+</body>
+</html>
